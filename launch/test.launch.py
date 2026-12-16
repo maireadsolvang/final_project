@@ -11,7 +11,7 @@ from launch_ros.substitutions import FindPackageShare
 cfg_36h11 = {
     'image_transport': 'raw',
     'family': '36h11',
-    'size': 0.0965,
+    'size': 0.15,
     'publish_tag_detections_image=': True 
 }
 
@@ -22,8 +22,7 @@ def generate_launch_description():
         name='apriltag',
         package='apriltag_ros',
         executable='apriltag_node',
-        remappings=[#('/image_rect', '/camera/color/image_raw'),
-                    ('/camera_info', '/info_rect')],
+        remappings=[('/camera_info', '/info_rect')],
         parameters=[cfg_36h11]),
 
         Node(
@@ -32,19 +31,13 @@ def generate_launch_description():
 
         Node(
         package='final_project',
+        executable='info_pub_node'),
+
+        Node(
+        package='final_project',
         executable='stereo_node',
         output="screen",
         emulate_tty=True),
-
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource([
-                PathJoinSubstitution([
-                    FindPackageShare('keyboard'),
-                    'launch',
-                    'keyboard_to_joy.launch.py'
-                ])
-            ])
-        ),
         
         GroupAction(
             actions=[
@@ -60,5 +53,15 @@ def generate_launch_description():
                         ])
                     ])
                 )
-        ])
+        ]),
+        
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource([
+                PathJoinSubstitution([
+                    FindPackageShare('keyboard'),
+                    'launch',
+                    'keyboard_to_joy.launch.py'
+                ])
+            ])
+        )
     ])

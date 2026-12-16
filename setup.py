@@ -28,7 +28,9 @@ setup(
     entry_points={
         'console_scripts': [
             'cam_rect = final_project.cam_rect_node:main',
-            'stereo_node = final_project.stereo_node:main'
+            'stereo_node = final_project.stereo_node:main',
+            'test_node = final_project.test_node:main',
+            'info_pub_node = final_project.info_pub_node:main'
 
         ],
     },

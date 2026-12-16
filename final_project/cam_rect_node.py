@@ -40,8 +40,6 @@ class CamRectNode(Node):
         w,h = img.width, img.height # use incoming img wxh, should be the same as camera info
 
 
-        # TODO: put in init, should only need to run once
-        # Get rectified image mapping
         new_K, roi = cv2.getOptimalNewCameraMatrix(K, D, (w,h), 1, (w,h)) 
         mapx, mapy = cv2.initUndistortRectifyMap(K, D, None, new_K, (w, h), cv2.CV_32FC1)
 
